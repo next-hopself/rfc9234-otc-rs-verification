@@ -1,4 +1,4 @@
-DRAFT   := draft-ietf-idr-otc-rs-verification-00
+DRAFT   := draft-ietf-idr-otc-rs-verification-01
 VENV    := .venv
 XML2RFC := $(VENV)/bin/xml2rfc
 PYTHON  ?= python3

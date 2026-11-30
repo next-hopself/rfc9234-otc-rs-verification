@@ -31,9 +31,9 @@ occurred earlier on the path and the RS forwarded it on.
 
 The draft adds this as ingress rule 3:
 
-> If a route with the OTC Attribute is received from an RS (i.e., remote AS with
-> an RS Role) and the Attribute has a value that is not equal to the remote
-> (i.e., RS's) AS number, then it is a route leak and MUST be considered
+> If a route with the OTC Attribute is received from an RS (i.e., local AS with
+> an RS-Client Role) and the Attribute has a value that is not equal to the
+> remote (i.e., RS's) AS number, then it is a route leak and MUST be considered
 > ineligible.
 
 Rules 1 and 2 are unchanged, rule 3 of RFC 9234 becomes rule 4, and the egress
