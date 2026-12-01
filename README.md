@@ -1,4 +1,4 @@
-# Route Leak Detection by RS-Client Using Only to Customer (OTC) Attribute
+# Route Leak Detection by RS-Client Using the Only to Customer (OTC) Attribute
 
 `draft-ietf-idr-otc-rs-verification`
 
