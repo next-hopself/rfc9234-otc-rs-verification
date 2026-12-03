@@ -48,9 +48,8 @@ make check    # offline checks (line length, non-ASCII)
 make idnits   # submits the .txt to IETF author-tools
 ```
 
-Reference metadata is embedded in the draft so its XML can be submitted
-directly to the IETF Datatracker and built offline. BibXML snapshots are
-vendored under `refs/`; refresh them with `make refs`.
+References are pulled in with XInclude from bib.ietf.org, which the IETF
+Datatracker resolves on submission, so building needs network access.
 
 ## Scope
 

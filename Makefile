@@ -3,13 +3,7 @@ VENV    := .venv
 XML2RFC := $(VENV)/bin/xml2rfc
 PYTHON  ?= python3
 
-# BibXML snapshots are vendored under refs/ and refreshed with `make refs`.
-# Used references are embedded in the draft so local and IETF builds need no
-# local-file or network access.
-REFS := 2119 4271 4272 5398 6793 7606 7705 7908 7942 7947 8174 9234
-BIBXML := https://bib.ietf.org/public/rfc/bibxml
-
-.PHONY: all txt html clean distclean refs idnits check setup
+.PHONY: all txt html clean distclean idnits check setup
 
 all: txt html
 
@@ -27,14 +21,6 @@ $(DRAFT).txt: $(DRAFT).xml $(XML2RFC)
 
 $(DRAFT).html: $(DRAFT).xml $(XML2RFC)
 	$(XML2RFC) --html $<
-
-# Re-fetch the vendored bibxml references.
-refs:
-	mkdir -p refs
-	@for n in $(REFS); do \
-		echo "fetching RFC $$n"; \
-		curl -sSf -o refs/reference.RFC.$$n.xml $(BIBXML)/reference.RFC.$$n.xml || exit 1; \
-	done
 
 # Submit the built text to the IETF author-tools idnits service.
 idnits: $(DRAFT).txt
