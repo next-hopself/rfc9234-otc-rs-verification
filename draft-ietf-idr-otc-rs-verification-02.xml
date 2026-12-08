@@ -7,7 +7,7 @@
 ]>
 <rfc xmlns:xi="http://www.w3.org/2001/XInclude"
      ipr="trust200902"
-     docName="draft-ietf-idr-otc-rs-verification-01"
+     docName="draft-ietf-idr-otc-rs-verification-02"
      category="std"
      submissionType="IETF"
      updates="9234"
@@ -25,7 +25,7 @@
       Attribute
     </title>
 
-    <seriesInfo name="Internet-Draft" value="draft-ietf-idr-otc-rs-verification-01" stream="IETF"/>
+    <seriesInfo name="Internet-Draft" value="draft-ietf-idr-otc-rs-verification-02" stream="IETF"/>
 
     <author fullname="Bryton Herdes" initials="B." surname="Herdes">
       <organization abbrev="Cloudflare">Cloudflare, Inc.</organization>
