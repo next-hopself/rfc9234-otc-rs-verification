@@ -145,7 +145,7 @@
       <name>Update to the OTC Ingress Procedure</name>
 
       <t>
-        This section updates Section 5 of <xref target="RFC9234"/> by adding a new check for RS-Clients.
+        This section updates Section 5 of <xref target="RFC9234"/> by adding a new check for RS-Clients, as defined in the next paragraph.
       </t>
       <t>
         If a route with the OTC Attribute is received from an RS (i.e., local AS with an RS-Client Role) and the Attribute has a value that is not equal to the remote (i.e., RS's) AS number, then it is a route leak and MUST be considered ineligible.
