@@ -80,10 +80,12 @@
         RFC 9234 can be used for both prevention and detection
         of route leaks by enforcing appropriate BGP Role configuration.
         However, RFC 9234 does not specify any route leak check for routes
-        received from Route Servers (RS), causing leak detection and mitigation
-        to be dependent on whether the RS implements BGP Roles. This document
-        updates RFC 9234 and defines a new check for RS-Clients. This new check
-        improves RFC 9234 partial deployment scenarios.
+        received from Route Servers, causing leak detection and mitigation
+        to be dependent on whether the Route Server implements BGP Roles. This document
+        updates RFC 9234 and defines a new check, based on the Only to Customer
+        (OTC) Attribute, for Route Server Clients (RS-Clients). This new check
+        improves route leak detection in partial deployment scenarios of
+        RFC 9234.
       </t>
     </abstract>
   </front>
@@ -93,7 +95,7 @@
       <name>Introduction</name>
 
       <t>
-        <xref target="RFC9234"/> specifies OTC Attribute and Peering Roles: Customer, Provider, Peer, RS, and RS-Client.
+        <xref target="RFC9234"/> specifies the Only to Customer (OTC) Attribute and BGP Roles: Customer, Provider, Peer, Route Server (RS), and Route Server Client (RS-Client).
         Section 5 of <xref target="RFC9234"/> specifies ingress filtering based on the OTC value for routes received from a Peer. It says:
       </t>
       <blockquote quotedFrom="RFC 9234">
@@ -117,8 +119,8 @@
         <name>Terminology</name>
         <t>
           Terminology follows <xref target="RFC9234"/>: the BGP Roles Provider, Customer, RS, RS-Client, and Peer are as defined in its Sections 3.1 and 4, and "local AS" and "remote AS" are the two ends of an eBGP session.
-          "Route server" is as defined in <xref target="RFC7947"/>.
-          "Route is ineligible" is as in <xref target="RFC4271"/>.
+          In particular, "RS" and "RS-Client" in this document refer to those BGP Roles; background on the operation of route servers at Internet Exchange Points (IXPs) is in <xref target="RFC7947"/>.
+          "Route is ineligible" is as in Section 3 of <xref target="RFC9234"/>, which uses the meaning given in Section 9.1 of <xref target="RFC4271"/>.
         </t>
       </section>
     </section>
@@ -132,7 +134,7 @@
         But if the RS is non-compliant, it will accept the route without checking the OTC value and redistribute it to its RS-Clients.
       </t>
       <t>
-        If the RS implements <xref target="RFC9234"/>, it will reject routes received from its RS-Clients if the OTC Attribute is present.
+        If the RS implements <xref target="RFC9234"/>, it will consider routes received from its RS-Clients ineligible if the OTC Attribute is present.
         If the OTC Attribute is absent, a compliant RS will add the OTC Attribute with a value equal to its own AS number when advertising routes to its RS-Clients.
       </t>
       <t>
@@ -145,10 +147,30 @@
       <name>Update to the OTC Ingress Procedure</name>
 
       <t>
-        This section updates Section 5 of <xref target="RFC9234"/> by adding a new check for RS-Clients, as defined in the next paragraph.
+        This section updates the ingress procedure in Section 5 of <xref target="RFC9234"/> by replacing item 2 of that procedure, so that the check it specifies for routes received from a Peer also applies to routes received from an RS.
+        Items 1 and 3 of the ingress procedure, and the egress procedure, are unchanged.
+      </t>
+      <t>OLD:</t>
+      <blockquote>
+        <ol start="2">
+          <li>
+            If a route with the OTC Attribute is received from a Peer (i.e., remote AS with a Peer Role) and the Attribute has a value that is not equal to the remote (i.e., Peer's) AS number, then it is a route leak and MUST be considered ineligible.
+          </li>
+        </ol>
+      </blockquote>
+      <t>NEW:</t>
+      <blockquote>
+        <ol start="2">
+          <li>
+            If a route with the OTC Attribute is received from a Peer or an RS (i.e., remote AS with a Peer or RS Role) and the Attribute has a value that is not equal to the remote (i.e., Peer's or RS's) AS number, then it is a route leak and <bcp14>MUST</bcp14> be considered ineligible.
+          </li>
+        </ol>
+      </blockquote>
+      <t>
+        A route is received from an RS when the local AS has the RS-Client Role on the eBGP session, whether or not the RS advertises the BGP Role Capability (see Section 4.2 of <xref target="RFC9234"/>).
       </t>
       <t>
-        If a route with the OTC Attribute is received from an RS (i.e., local AS with an RS-Client Role) and the Attribute has a value that is not equal to the remote (i.e., RS's) AS number, then it is a route leak and MUST be considered ineligible.
+        For a route received from an RS, the remote (i.e., RS's) AS number is the AS number that the RS presents on the eBGP session with the RS-Client, i.e., the AS number in the RS's BGP OPEN message.
       </t>
     </section>
 
@@ -156,6 +178,10 @@
       <name>Operational Considerations</name>
       <t>
         The update in <xref target="update"/> is backwards compatible with <xref target="RFC9234"/> on the wire: it does not change the OTC Attribute or the BGP Role Capability, and it does not require any new BGP capability negotiation between implementations.
+      </t>
+      <t>
+        If an RS-Client misconfigures its BGP Role on its session with the RS, other RS-Clients implementing this document can consider its routes ineligible.
+        This is more likely when the RS does not implement <xref target="RFC9234"/>, because the Role mismatch is then not detected.
       </t>
     </section>
 
@@ -259,8 +285,8 @@
       <name>Acknowledgements</name>
       <t>
         The authors would like to thank Job Snijders, Nick Buraglio,
-        James Bensley, and Jeffrey Haas for their suggestions on this
-        document.
+        James Bensley, Jeffrey Haas, and Donald Eastlake, III for their
+        suggestions on this document.
         The authors would also like to thank Claudio Jeker and Donatas
         Abraitis for implementing this specification in OpenBGPD and
         FRRouting, respectively.
