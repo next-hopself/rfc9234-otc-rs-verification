@@ -29,15 +29,15 @@ only carry either no OTC Attribute or one with a value equal to the RS's AS
 number. Any other value names a different AS as the apex, which means a leak
 occurred earlier on the path and the RS forwarded it on.
 
-The draft adds this as ingress rule 3:
+The draft replaces ingress rule 2 of RFC 9234 so that it covers routes received
+from an RS as well as from a Peer:
 
-> If a route with the OTC Attribute is received from an RS (i.e., local AS with
-> an RS-Client Role) and the Attribute has a value that is not equal to the
-> remote (i.e., RS's) AS number, then it is a route leak and MUST be considered
-> ineligible.
+> 2. If a route with the OTC Attribute is received from a Peer or an RS (i.e.,
+>    remote AS with a Peer or RS Role) and the Attribute has a value that is not
+>    equal to the remote (i.e., Peer's or RS's) AS number, then it is a route
+>    leak and MUST be considered ineligible.
 
-Rules 1 and 2 are unchanged, rule 3 of RFC 9234 becomes rule 4, and the egress
-procedure is unchanged.
+Ingress rules 1 and 3 and the egress procedure are unchanged.
 
 ## Building
 
